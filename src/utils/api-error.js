@@ -1,7 +1,7 @@
 class ApiError extends Error {
     constructor(
         statusCode,
-        message='Something went wrong',
+        message="Something went wrong",
         error = [],
         stack = ''
     ){
@@ -10,7 +10,7 @@ class ApiError extends Error {
         this.data = null
         this.message = message
         this.success = false
-        this.errors = errors
+        this.errors = error
 
         if(stack){
             this.stack = stack

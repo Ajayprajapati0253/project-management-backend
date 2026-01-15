@@ -3,6 +3,7 @@ import cors from 'cors'
 import  mongoose  from 'mongoose';
 //~ import the routes
 import healthCheckRouter from "./routes/healthcheck.routes.js"
+import authRouter from "./routes/auth.routes.js"
 
 const app = express();
 
@@ -22,6 +23,7 @@ app.use(cors({
 
 
 app.use("/api/v1/healthcheck",healthCheckRouter);
+app.use("/api/v1/auth",authRouter);
 
 app.get('/',(req,res)=>{
     res.send('welcome to basecampy');

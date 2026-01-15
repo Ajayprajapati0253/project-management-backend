@@ -1,7 +1,8 @@
 import mongoose, {Schema} from 'mongoose';
 import bcrypt from 'bcrypt'
 import jwt from 'jsonwebtoken'
-import crypo from 'crypto'
+import crypto from 'crypto'
+
 
 const userSchema = new Schema(
     {
@@ -51,6 +52,11 @@ const userSchema = new Schema(
         forgotPasswordExpiry: {
             type:Date
         },
+        // ✅ MISSING FIELD (this is your main bug)
+        emailVerificationToken: {
+        type: String,
+        },
+
         emailVerificationExpiry:{
             type:Date
         }
@@ -60,9 +66,9 @@ const userSchema = new Schema(
 );
 
 userSchema.pre("save",async function(next){
-    if(!this.isModified("password")) return next()
+    if(!this.isModified("password")) return ; // next()
     this.password = await bcrypt.hash(this.password,10)
-    next()
+    // next();  
 })
 
 userSchema.method.isPasswordCorrect = async function(password){
